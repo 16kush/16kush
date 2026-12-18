@@ -38,12 +38,17 @@ I use Claude Code, Gemini CLI and agy every day, and most of my side work is abo
   </tr>
 </table>
 
+**Open-source agent skills for Odoo developers** (on my work account, [@kush-odoo](https://github.com/kush-odoo)):
+
+- [**odoo-skills**](https://github.com/kush-odoo/odoo-skills): bug analysis against git history, dead-code scanners, senior design review, Owl 3 migration specs, and a services-apps expert that relearns itself from the current code. [Guided tour](https://kush-odoo.github.io/odoo-skills/).
+- [**odoo-test-guideline**](https://github.com/kush-odoo/odoo-test-guideline): when to add, extend or skip a test and at which level, built from a read of ~63,000 Odoo tests and tours, and evaluated on real cases (21/21 checks with the skills, 16/21 without). [Summary page](https://kush-odoo.github.io/odoo-test-guideline/artifact.html).
+
 ## Journey
 
 | When | Chapter |
 | --- | --- |
-| **2025 – now** | **Agentic engineering.** 7 tiered subagents, 17+ progressive-disclosure skills with trigger/contract evals, unified permission compiler across 3 CLIs, AppArmor sandboxing, 100k/150k context-budget hooks, per-turn auto-commit, and `ast-grep` structural rules. |
-| 2024 – now | **Software Engineer, Odoo.** 15+ partners in 5+ countries: Odoo 14→17 migration (300+ users), PostgreSQL query tuning (up to 85% lower server load), ICICI Payment API v2 (IMPS/NEFT/RTGS), 20+ OWL customisations, and linear-programming stock optimisation (70% storage cost cut). |
+| **2025 – now** | **Agentic engineering.** Open-source [Odoo agent skills](https://github.com/kush-odoo/odoo-skills) with evals, 7 tiered subagents, 17+ progressive-disclosure skills with trigger/contract evals, unified permission compiler across 3 CLIs, AppArmor sandboxing, 100k/150k context-budget hooks, per-turn auto-commit, and `ast-grep` structural rules. |
+| 2024 – now | **Software Engineer, Odoo.** 15+ partners in 5+ countries: Odoo 14→17 migration (300+ users), PostgreSQL query tuning (up to 85% lower server load), bank payment API integration (IMPS/NEFT/RTGS), 20+ OWL customisations, and linear-programming stock optimisation (70% storage cost cut). |
 | 2023 | **Applied ML.** [Aushadhi Buddy](https://github.com/16kush/Aushadhi-Buddy) (medical chatbot), [driver drowsiness detection](https://github.com/16kush/Driver-Drowsiness-Detection), [brain tumour detection](https://github.com/16kush/Chittis-Brain-Tumor-Detection). |
 | 2022 | **Web and ML foundations.** [Avinya](https://github.com/16kush/Avinya) (peer-to-peer learning platform), IBM AI Engineering certificate. |
 | 2020 – 2024 | **B.E. in Information & Communication Technology**, Adani University. |
