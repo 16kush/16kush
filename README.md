@@ -24,7 +24,7 @@ I use Claude Code, Gemini CLI and agy every day, and most of my side work is abo
         <li><b>Hunt → verify → archive</b>: 7 tiered subagents (<code>fast</code> / <code>balanced</code> / <code>reasoning</code>) with depth-1 delegation and JSON schemas.</li>
         <li><b>Blind-review council</b>: models rank anonymised answers (Borda + <code>E → A</code> order flip), and every cited <code>path:line</code> is verified on disk.</li>
         <li><b>Cross-vendor second opinions</b>, redacted and reconciled against the code.</li>
-        <li><b>Code-enforced guardrails</b>: one permission policy compiled for three CLIs, pre-tool command hook, 3-level secret/PII redaction, and AppArmor OS sandboxing.</li>
+        <li><b>Code-enforced guardrails</b>: one permission policy compiled for three CLIs, a pre-tool command guard that sees through subshells and wrappers, 3-level secret/PII redaction, and AppArmor OS sandboxing.</li>
         <li><b>Context &amp; evals</b>: 17+ progressive-disclosure skills, trigger/contract evals, 100k/150k statusline budget hooks, per-turn auto-commit, and <code>ast-grep</code> rules.</li>
       </ul>
     </td>
@@ -41,14 +41,14 @@ I use Claude Code, Gemini CLI and agy every day, and most of my side work is abo
 **Open-source agent skills for Odoo developers** (on my work account, [@kush-odoo](https://github.com/kush-odoo)):
 
 - [**odoo-skills**](https://github.com/kush-odoo/odoo-skills): bug analysis against git history, dead-code scanners, senior design review, Owl 3 migration specs, and a services-apps expert that relearns itself from the current code. [Guided tour](https://kush-odoo.github.io/odoo-skills/).
-- [**odoo-test-guideline**](https://github.com/kush-odoo/odoo-test-guideline): when to add, extend or skip a test and at which level, built from a read of ~63,000 Odoo tests and tours, and evaluated on real cases (21/21 checks with the skills, 16/21 without). [Summary page](https://kush-odoo.github.io/odoo-test-guideline/artifact.html).
+- [**odoo-test-guideline**](https://github.com/kush-odoo/odoo-test-guideline): when to add, extend or skip a test and at which level, built from a read of ~63,000 Odoo tests and tours, and evaluated on real cases (21/21 checks with the skills, 16/21 without). Comes with `odoo-test-check` scripts that lint changed tests and rank slow ones. [Summary page](https://kush-odoo.github.io/odoo-test-guideline/artifact.html).
 
 ## Journey
 
 | When | Chapter |
 | --- | --- |
-| **2025 – now** | **Agentic engineering.** Open-source [Odoo agent skills](https://github.com/kush-odoo/odoo-skills) with evals, 7 tiered subagents, 17+ progressive-disclosure skills with trigger/contract evals, unified permission compiler across 3 CLIs, AppArmor sandboxing, 100k/150k context-budget hooks, per-turn auto-commit, and `ast-grep` structural rules. |
-| 2024 – now | **Software Engineer, Odoo.** 15+ partners in 5+ countries: Odoo 14→17 migration (300+ users), PostgreSQL query tuning (up to 85% lower server load), bank payment API integration (IMPS/NEFT/RTGS), 20+ OWL customisations, and linear-programming stock optimisation (70% storage cost cut). |
+| **2025 – now** | **Agentic engineering.** Open-source [Odoo agent skills](https://github.com/kush-odoo/odoo-skills) with evals (21/21 vs 16/21). A hunt → verify → archive bug pipeline on 7 tiered subagents, browser QA driven by plain-language flow files, and guardrails as code across 3 CLIs: one permission policy, a command guard, AppArmor sandboxing and secret redaction. |
+| 2024 – now | **Software Engineer, Odoo.** 15+ partners in 5+ countries: Odoo 14→17 migration (300+ users), PostgreSQL query tuning (up to 85% lower server load), bank payment API integration (IMPS/NEFT/RTGS), 20+ OWL customisations, and linear-programming stock optimisation (70% storage cost cut). Now on the core services apps: Planning, Field Service, Helpdesk, Timesheets and Project. |
 | 2023 | **Applied ML.** [Aushadhi Buddy](https://github.com/16kush/Aushadhi-Buddy) (medical chatbot), [driver drowsiness detection](https://github.com/16kush/Driver-Drowsiness-Detection), [brain tumour detection](https://github.com/16kush/Chittis-Brain-Tumor-Detection). |
 | 2022 | **Web and ML foundations.** [Avinya](https://github.com/16kush/Avinya) (peer-to-peer learning platform), IBM AI Engineering certificate. |
 | 2020 – 2024 | **B.E. in Information & Communication Technology**, Adani University. |
