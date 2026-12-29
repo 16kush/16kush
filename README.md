@@ -1,7 +1,7 @@
 <h1 align="center">Hi, I'm Kush 👋</h1>
 
 <p align="center">
-  Software engineer at Odoo, building agentic AI workflows that hunt bugs, review code and keep coding agents in check.
+  Software engineer at Odoo. I build Java 21 tooling for payment systems and agentic AI workflows that hunt bugs, review code and keep coding agents in check.
 </p>
 
 <p align="center">
@@ -10,7 +10,46 @@
   <a href="https://leetcode.com/16kush">LeetCode</a>
 </p>
 
-## What I'm building now
+## Payments engineering in Java
+
+Three open-source Java 21 libraries for the parts of moving money that break quietly: duplicate requests, mismatched ledgers and malformed payment messages. Each one is built on invariants it can prove, with green CI and real numbers in its README.
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://github.com/16kush/idemcheck"><img src="assets/Idemcheck.png" alt="idemcheck: 8 copies, a crash after the commit, exactly 1 side effect"></a>
+      <h3><a href="https://github.com/16kush/idemcheck">idemcheck</a></h3>
+      Proves a service books <b>exactly once</b>. Fires duplicate requests at the same time, crashes it before or after the DB commit, the Kafka ack or the HTTP response, retries, then counts side effects.
+      <ul>
+        <li>Catches 5 real bugs: missing unique key, check-then-act race, <code>@Transactional</code> self-call, key reuse, dual write without an outbox.</li>
+        <li>Seeded, replayable failures with a redacted timeline.</li>
+        <li>JDBC and Kafka fault proxies, JUnit 5 extension, Spring Boot example on Postgres + Kafka in Testcontainers.</li>
+      </ul>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://github.com/16kush/recon-core"><img src="assets/ReconCore.png" alt="recon-core: two streams, a watermark window, match or break"></a>
+      <h3><a href="https://github.com/16kush/recon-core">recon-core</a></h3>
+      Streaming two-stream reconciliation where <b>arrival order cannot change the result</b>.
+      <ul>
+        <li>Exact, tolerance and capped 1:N / N:1 split matching inside event-time watermark windows.</li>
+        <li>Per-currency conservation and completeness invariants; money as minor units, never <code>double</code>.</li>
+        <li>1M entries in a 256 MB heap at ~1.5M entries/s (JMH); Postgres checkpoints, OpenTelemetry metrics.</li>
+      </ul>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://github.com/16kush/iso20022-kit"><img src="assets/Iso20022Kit.png" alt="iso20022-kit: pacs.008, hardened parse, 15 rules"></a>
+      <h3><a href="https://github.com/16kush/iso20022-kit">iso20022-kit</a></h3>
+      Validates and <b>semantically diffs</b> ISO 20022 payments (<code>pacs.008</code>, <code>pacs.009</code>, <code>pain.001</code>).
+      <ul>
+        <li>XXE-hardened parser and 15 public invariant rules.</li>
+        <li>Diff that ignores volatile fields, PII redaction, AssertJ assertions.</li>
+        <li>Picocli CLI with text, JSON and SARIF output for CI. 72 tests, no Docker.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+## Agentic AI: what I'm building now
 
 I use Claude Code, Gemini CLI and agy every day, and most of my side work is about making them reliable: give each agent a narrow job, make it prove its claims, and keep secrets and destructive commands out of reach.
 
@@ -33,7 +72,7 @@ I use Claude Code, Gemini CLI and agy every day, and most of my side work is abo
       <h3><a href="https://github.com/16kush/agent-session-manager">Agent Session Manager</a></h3>
       A local console to search, observe and clean up Claude, Gemini and agy sessions: live sessions, transcripts, token usage, skills and plans.
       <br><br>
-      FastAPI and Pydantic backend (70 pytest tests), Git/worktree &amp; port monitors, Playwright end-to-end smoke tests, and CI on GitHub Actions.
+      FastAPI and Pydantic backend (85+ pytest tests), Git/worktree &amp; port monitors, JS Hoot UI/unit tests, and CI on GitHub Actions.
     </td>
   </tr>
 </table>
@@ -47,6 +86,7 @@ I use Claude Code, Gemini CLI and agy every day, and most of my side work is abo
 
 | When | Chapter |
 | --- | --- |
+| **2026** | **Payments engineering in Java.** [idemcheck](https://github.com/16kush/idemcheck) (exactly-once testing under duplicates and crashes), [recon-core](https://github.com/16kush/recon-core) (streaming reconciliation, 1M entries in 256 MB) and [iso20022-kit](https://github.com/16kush/iso20022-kit) (ISO 20022 validation and semantic diff). |
 | **2025 – now** | **Agentic engineering.** Open-source [Odoo agent skills](https://github.com/kush-odoo/odoo-skills) with evals (21/21 vs 16/21). A hunt → verify → archive bug pipeline on 7 tiered subagents, browser QA driven by plain-language flow files, and guardrails as code across 3 CLIs: one permission policy, a command guard, AppArmor sandboxing and secret redaction. |
 | 2024 – now | **Software Engineer, Odoo.** 15+ partners in 5+ countries: Odoo 14→17 migration (300+ users), PostgreSQL query tuning (up to 85% lower server load), bank payment API integration (IMPS/NEFT/RTGS), 20+ OWL customisations, and linear-programming stock optimisation (70% storage cost cut). Now on the core services apps: Planning, Field Service, Helpdesk, Timesheets and Project. |
 | 2023 | **Applied ML.** [Aushadhi Buddy](https://github.com/16kush/Aushadhi-Buddy) (medical chatbot), [driver drowsiness detection](https://github.com/16kush/Driver-Drowsiness-Detection), [brain tumour detection](https://github.com/16kush/Chittis-Brain-Tumor-Detection). |
@@ -57,7 +97,9 @@ I use Claude Code, Gemini CLI and agy every day, and most of my side work is abo
 
 **Agentic AI & context engineering:** multi-agent workflows · Claude Code · Gemini CLI · 7 tiered subagents · 17+ progressive-disclosure skills · pre-tool hooks & policy compiler · AppArmor sandboxing · LLM trigger & contract evals · 3-level redaction · context-budget & auto-commit lifecycle · cross-model verification
 
-**Backend & databases:** Python · Java · Odoo ORM · PostgreSQL (query tuning & migrations) · MongoDB · Redis · SQL reporting · FastAPI · Pydantic · Payment APIs (IMPS/NEFT/RTGS) · REST & SOAP APIs
+**Java & payments engineering:** Java 21 · Spring Boot · Kafka · PostgreSQL & Flyway · JUnit 5, AssertJ & Testcontainers · idempotency & transactional outbox · fault injection & seeded replay · streaming reconciliation · ISO 20022 · JMH · OpenTelemetry & Micrometer
+
+**Backend & databases:** Python · Odoo ORM · PostgreSQL (query tuning & migrations) · MongoDB · Redis · SQL reporting · FastAPI · Pydantic · Payment APIs (IMPS/NEFT/RTGS) · REST & SOAP APIs
 
 **Frontend:** JavaScript · OWL · React · HTML & CSS
 
