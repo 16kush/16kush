@@ -33,7 +33,7 @@ I use Claude Code, Gemini CLI and agy every day, and most of my side work is abo
       <h3><a href="https://github.com/16kush/agent-session-manager">Agent Session Manager</a></h3>
       A local console to search, observe and clean up Claude, Gemini and agy sessions: live sessions, transcripts, token usage, skills and plans.
       <br><br>
-      FastAPI and Pydantic backend (70 pytest tests), Git/worktree &amp; port monitors, Playwright end-to-end smoke tests, and CI on GitHub Actions.
+      FastAPI and Pydantic backend (85+ pytest tests), Git/worktree &amp; port monitors, JS Hoot UI/unit tests, and CI on GitHub Actions.
     </td>
   </tr>
 </table>
