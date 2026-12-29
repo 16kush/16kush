@@ -12,11 +12,11 @@
 
 ## Payments engineering in Java
 
-Three open-source Java 21 libraries for the parts of moving money that break quietly: duplicate requests, mismatched ledgers and malformed payment messages. Each one is built on invariants it can prove, with green CI and real numbers in its README.
+Four open-source Java 21 projects for the parts of moving money that break quietly: duplicate requests, mismatched ledgers, malformed payment messages and unsafe dead-letter replays. Each one is built on invariants it can prove, with green CI and real numbers in its README.
 
 <table>
   <tr>
-    <td width="33%" valign="top">
+    <td width="50%" valign="top">
       <a href="https://github.com/16kush/idemcheck"><img src="assets/Idemcheck.png" alt="idemcheck: 8 copies, a crash after the commit, exactly 1 side effect"></a>
       <h3><a href="https://github.com/16kush/idemcheck">idemcheck</a></h3>
       Proves a service books <b>exactly once</b>. Fires duplicate requests at the same time, crashes it before or after the DB commit, the Kafka ack or the HTTP response, retries, then counts side effects.
@@ -26,7 +26,7 @@ Three open-source Java 21 libraries for the parts of moving money that break qui
         <li>JDBC and Kafka fault proxies, JUnit 5 extension, Spring Boot example on Postgres + Kafka in Testcontainers.</li>
       </ul>
     </td>
-    <td width="33%" valign="top">
+    <td width="50%" valign="top">
       <a href="https://github.com/16kush/recon-core"><img src="assets/ReconCore.png" alt="recon-core: two streams, a watermark window, match or break"></a>
       <h3><a href="https://github.com/16kush/recon-core">recon-core</a></h3>
       Streaming two-stream reconciliation where <b>arrival order cannot change the result</b>.
@@ -36,7 +36,9 @@ Three open-source Java 21 libraries for the parts of moving money that break qui
         <li>1M entries in a 256 MB heap at ~1.5M entries/s (JMH); Postgres checkpoints, OpenTelemetry metrics.</li>
       </ul>
     </td>
-    <td width="33%" valign="top">
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
       <a href="https://github.com/16kush/iso20022-kit"><img src="assets/Iso20022Kit.png" alt="iso20022-kit: pacs.008, hardened parse, 15 rules"></a>
       <h3><a href="https://github.com/16kush/iso20022-kit">iso20022-kit</a></h3>
       Validates and <b>semantically diffs</b> ISO 20022 payments (<code>pacs.008</code>, <code>pacs.009</code>, <code>pain.001</code>).
@@ -44,6 +46,16 @@ Three open-source Java 21 libraries for the parts of moving money that break qui
         <li>XXE-hardened parser and 15 public invariant rules.</li>
         <li>Diff that ignores volatile fields, PII redaction, AssertJ assertions.</li>
         <li>Picocli CLI with text, JSON and SARIF output for CI. 72 tests, no Docker.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/16kush/dlq-gate"><img src="assets/DlqGate.png" alt="dlq-gate: plan, hash lock, canary"></a>
+      <h3><a href="https://github.com/16kush/dlq-gate">dlq-gate</a></h3>
+      A pre-flight gate for <b>Kafka dead-letter replays</b>: nothing is re-sent until a reviewed plan says it is safe.
+      <ul>
+        <li>Read-only plan checks payloads against the <b>target</b> JSON Schema and breaks retry loops from Spring Kafka's existing DLT headers.</li>
+        <li>Replays are locked to the reviewed plan's hash, rate-capped with Resilience4j, and stopped if a canary batch bounces back.</li>
+        <li>Postgres (Flyway) ledger with an honest at-least-once crash window; end-to-end tests on KRaft Kafka and Postgres in Testcontainers.</li>
       </ul>
     </td>
   </tr>
@@ -86,7 +98,7 @@ I use Claude Code, Gemini CLI and agy every day, and most of my side work is abo
 
 | When | Chapter |
 | --- | --- |
-| **2026** | **Payments engineering in Java.** [idemcheck](https://github.com/16kush/idemcheck) (exactly-once testing under duplicates and crashes), [recon-core](https://github.com/16kush/recon-core) (streaming reconciliation, 1M entries in 256 MB) and [iso20022-kit](https://github.com/16kush/iso20022-kit) (ISO 20022 validation and semantic diff). |
+| **2026** | **Payments engineering in Java.** [idemcheck](https://github.com/16kush/idemcheck) (exactly-once testing under duplicates and crashes), [recon-core](https://github.com/16kush/recon-core) (streaming reconciliation, 1M entries in 256 MB) [iso20022-kit](https://github.com/16kush/iso20022-kit) (ISO 20022 validation and semantic diff) and [dlq-gate](https://github.com/16kush/dlq-gate) (safe Kafka dead-letter replays). |
 | **2025 – now** | **Agentic engineering.** Open-source [Odoo agent skills](https://github.com/kush-odoo/odoo-skills) with evals (21/21 vs 16/21). A hunt → verify → archive bug pipeline on 7 tiered subagents, browser QA driven by plain-language flow files, and guardrails as code across 3 CLIs: one permission policy, a command guard, AppArmor sandboxing and secret redaction. |
 | 2024 – now | **Software Engineer, Odoo.** 15+ partners in 5+ countries: Odoo 14→17 migration (300+ users), PostgreSQL query tuning (up to 85% lower server load), bank payment API integration (IMPS/NEFT/RTGS), 20+ OWL customisations, and linear-programming stock optimisation (70% storage cost cut). Now on the core services apps: Planning, Field Service, Helpdesk, Timesheets and Project. |
 | 2023 | **Applied ML.** [Aushadhi Buddy](https://github.com/16kush/Aushadhi-Buddy) (medical chatbot), [driver drowsiness detection](https://github.com/16kush/Driver-Drowsiness-Detection), [brain tumour detection](https://github.com/16kush/Chittis-Brain-Tumor-Detection). |
@@ -97,7 +109,7 @@ I use Claude Code, Gemini CLI and agy every day, and most of my side work is abo
 
 **Agentic AI & context engineering:** multi-agent workflows · Claude Code · Gemini CLI · 7 tiered subagents · 17+ progressive-disclosure skills · pre-tool hooks & policy compiler · AppArmor sandboxing · LLM trigger & contract evals · 3-level redaction · context-budget & auto-commit lifecycle · cross-model verification
 
-**Java & payments engineering:** Java 21 · Spring Boot · Kafka · PostgreSQL & Flyway · JUnit 5, AssertJ & Testcontainers · idempotency & transactional outbox · fault injection & seeded replay · streaming reconciliation · ISO 20022 · JMH · OpenTelemetry & Micrometer
+**Java & payments engineering:** Java 21 · Spring Boot · Kafka · PostgreSQL & Flyway · JUnit 5, AssertJ & Testcontainers · idempotency & transactional outbox · fault injection & seeded replay · streaming reconciliation · Kafka DLQ replay safety · Resilience4j · ISO 20022 · JMH · OpenTelemetry & Micrometer
 
 **Backend & databases:** Python · Odoo ORM · PostgreSQL (query tuning & migrations) · MongoDB · Redis · SQL reporting · FastAPI · Pydantic · Payment APIs (IMPS/NEFT/RTGS) · REST & SOAP APIs
 
