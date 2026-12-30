@@ -22,7 +22,7 @@ Four open-source Java 21 projects for the parts of moving money that break quiet
       <h3><a href="https://github.com/16kush/idemcheck">idemcheck</a></h3>
       Checks that a service books <b>exactly once</b>. Fires duplicate requests at the same time, crashes it before or after the DB commit, the Kafka ack or the HTTP response, retries, then counts side effects.
       <ul>
-        <li>Catches 5 real bugs: missing unique key, check-then-act race, <code>@Transactional</code> self-call, key reuse, dual write without an outbox.</li>
+        <li>Catches 5 classic bugs in its demo service: missing unique key, check-then-act race, <code>@Transactional</code> self-call, key reuse, dual write without an outbox.</li>
         <li>Seeded, replayable failures with a redacted timeline.</li>
         <li>JDBC and Kafka fault proxies, JUnit 5 extension, Spring Boot example on Postgres + Kafka in Testcontainers.</li>
       </ul>
@@ -85,7 +85,7 @@ I use Claude Code, Gemini CLI and agy every day, and most of my side work is abo
       <h3><a href="https://github.com/16kush/agent-session-manager">Agent Session Manager</a></h3>
       A local console to search, observe and clean up Claude, Gemini and agy sessions: live sessions, transcripts, token usage, skills and plans.
       <br><br>
-      FastAPI and Pydantic backend (85+ pytest tests), Git/worktree &amp; port monitors, JS Hoot UI/unit tests, and CI on GitHub Actions.
+      FastAPI and Pydantic backend, Git/worktree &amp; port monitors, 115 pytest and 37 JS tests, and CI on GitHub Actions (Python 3.11 to 3.14).
     </td>
   </tr>
 </table>
@@ -93,14 +93,14 @@ I use Claude Code, Gemini CLI and agy every day, and most of my side work is abo
 **Open-source agent skills for Odoo developers** (on my work account, [@kush-odoo](https://github.com/kush-odoo)):
 
 - [**odoo-skills**](https://github.com/kush-odoo/odoo-skills): bug analysis against git history, dead-code scanners, senior design review, Owl 3 migration specs, and a services-apps expert that relearns itself from the current code. [Guided tour](https://kush-odoo.github.io/odoo-skills/).
-- [**odoo-test-guideline**](https://github.com/kush-odoo/odoo-test-guideline): when to add, extend or skip a test and at which level, built from a read of ~63,000 Odoo tests and tours, and evaluated on real cases (21/21 checks with the skills, 16/21 without). Comes with `odoo-test-check` scripts that lint changed tests and rank slow ones. [Summary page](https://kush-odoo.github.io/odoo-test-guideline/artifact.html).
+- [**odoo-test-guideline**](https://github.com/kush-odoo/odoo-test-guideline): when to add, extend or skip a test and at which level, built from a read of ~63,000 Odoo tests and tours, and evaluated on real cases (4/4 with the skills on the case that separates them, 0/4 without). Comes with `odoo-test-check` scripts that lint changed tests and rank slow ones. [Summary page](https://kush-odoo.github.io/odoo-test-guideline/artifact.html).
 
 ## Journey
 
 | When | Chapter |
 | --- | --- |
 | **2026** | **Payments engineering in Java.** [idemcheck](https://github.com/16kush/idemcheck) (exactly-once testing under duplicates and crashes), [recon-core](https://github.com/16kush/recon-core) (streaming reconciliation, 1M entries in 256 MB) [iso20022-kit](https://github.com/16kush/iso20022-kit) (ISO 20022 validation and semantic diff) and [dlq-gate](https://github.com/16kush/dlq-gate) (safe Kafka dead-letter replays). |
-| **2025 – now** | **Agentic engineering.** Open-source [Odoo agent skills](https://github.com/kush-odoo/odoo-skills) with evals (21/21 vs 16/21). A hunt → verify → archive bug pipeline on 7 tiered subagents, browser QA driven by plain-language flow files, and guardrails as code across 3 CLIs: one permission policy, a command guard, AppArmor sandboxing and secret redaction. |
+| **2025 – now** | **Agentic engineering.** Open-source [Odoo agent skills](https://github.com/kush-odoo/odoo-skills) with evals (4/4 vs 0/4 on the deciding case). A hunt → verify → archive bug pipeline on 7 tiered subagents, browser QA driven by plain-language flow files, and guardrails as code across 3 CLIs: one permission policy, a command guard, AppArmor sandboxing and secret redaction. |
 | 2024 – now | **Software Engineer, Odoo.** 15+ partners in 5+ countries: Odoo 14→17 migration (300+ users), PostgreSQL query tuning (up to 85% lower server load), bank payment API integration (IMPS/NEFT/RTGS), 20+ OWL customisations, and linear-programming stock optimisation (70% storage cost cut). Now on the core services apps: Planning, Field Service, Helpdesk, Timesheets and Project. |
 | 2023 | **Applied ML.** [Aushadhi Buddy](https://github.com/16kush/Aushadhi-Buddy) (medical chatbot), [driver drowsiness detection](https://github.com/16kush/Driver-Drowsiness-Detection), [brain tumour detection](https://github.com/16kush/Chittis-Brain-Tumor-Detection). |
 | 2022 | **Web and ML foundations.** [Avinya](https://github.com/16kush/Avinya) (peer-to-peer learning platform), IBM AI Engineering certificate. |
