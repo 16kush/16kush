@@ -1,7 +1,8 @@
 <h1 align="center">Hi, I'm Kush 👋</h1>
 
 <p align="center">
-  Software engineer at Odoo. I build Java 21 tooling for payment systems and agentic AI workflows that hunt bugs, review code and keep coding agents in check.
+  Software Engineer at Odoo · Java, Python &amp; Agentic AI<br>
+  I build Java 21 tooling for payment systems and agentic AI workflows that hunt bugs, review code and keep coding agents in check.
 </p>
 
 <p align="center">
@@ -12,14 +13,14 @@
 
 ## Payments engineering in Java
 
-Four open-source Java 21 projects for the parts of moving money that break quietly: duplicate requests, mismatched ledgers, malformed payment messages and unsafe dead-letter replays. Each one is built on invariants it can prove, with green CI and real numbers in its README.
+Four open-source Java 21 projects for the parts of moving money that break quietly: duplicate requests, mismatched ledgers, malformed payment messages and unsafe dead-letter replays. Each one is built on invariants it checks, with green CI and real numbers in its README.
 
 <table>
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/16kush/idemcheck"><img src="assets/Idemcheck.png" alt="idemcheck: 8 copies, a crash after the commit, exactly 1 side effect"></a>
       <h3><a href="https://github.com/16kush/idemcheck">idemcheck</a></h3>
-      Proves a service books <b>exactly once</b>. Fires duplicate requests at the same time, crashes it before or after the DB commit, the Kafka ack or the HTTP response, retries, then counts side effects.
+      Checks that a service books <b>exactly once</b>. Fires duplicate requests at the same time, crashes it before or after the DB commit, the Kafka ack or the HTTP response, retries, then counts side effects.
       <ul>
         <li>Catches 5 real bugs: missing unique key, check-then-act race, <code>@Transactional</code> self-call, key reuse, dual write without an outbox.</li>
         <li>Seeded, replayable failures with a redacted timeline.</li>
@@ -63,7 +64,7 @@ Four open-source Java 21 projects for the parts of moving money that break quiet
 
 ## Agentic AI: what I'm building now
 
-I use Claude Code, Gemini CLI and agy every day, and most of my side work is about making them reliable: give each agent a narrow job, make it prove its claims, and keep secrets and destructive commands out of reach.
+I use Claude Code, Gemini CLI and agy every day, and most of my side work is about making them reliable: give each agent a narrow job, make it back its claims with evidence, and keep secrets and destructive commands out of reach.
 
 <table>
   <tr>
